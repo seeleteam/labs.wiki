@@ -6,16 +6,16 @@
 
 
 ## Description
-The following is a brief description of the transfer operations between different Seele's chains or slices. For other chain (such as Ethereum) and seele cross-chain operation, please refer to the following steps, just need to replace one of the chains or fragments into the chain of Ethereum.
+The following is a brief description of the transfer operations between different Seele's chains or slices. For other chain (such as Ethereum) and seele cross-chain operation, please refer to the following steps, just need to replace one of the chains or fragments into the chain of Ethereum.You also can vist [Hash Time Lock System Contract](https://github.com/seeleteam/go-seele/wiki/Hash-Time-Lock-System-Contract) to use system contract to replace one seele chain.
 
 ## Basic
 
-- 1、	Required at least two Seele chains or shards.
+- 1.Required at least two Seele chains or shards.
 
 Seele could be deploy with two separate chains or multiple slices in one chain, the documenation is at [Start seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele),[Build you own cluster](https://github.com/seeleteam/go-seele/wiki/How-to-build-your-own-seele-network),[Join Seele test network](https://github.com/seeleteam/go-seele/wiki/Join-Seele-Network). You could also directly use the test network chain or fragment without deploying any Seele.
 
 
-- 2、	Deploy hash time lock contract
+- 2.Deploy hash time lock contract
 Run git clone https://github.com/seeleteam/labs.git to download the source codes，add github.com/seeleteam/labs to gopath，change directory to ./github.com/seeleteam/labs/swap/ and then execute go build will build the swap executable file. In Windows, run swap.exe –h to view the help information, in Linux run ./swap –h to view the help information.
   - For example, in Windows
 ```
@@ -590,7 +590,7 @@ swap getbalance --account 0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --address 1
 Two different Seele chain seele1 and seele2 exchanges
 Refer to [start seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele) for starting two Seele chains or two shards:
 
-- 1、`swap init --address <ip-port> --fee <int> --from <file> --nonce <number> to deploy contract`
+- 1.`swap init --address <ip-port> --fee <int> --from <file> --nonce <number> to deploy contract`
 #### example: 
 ```
 swap init --address 127.0.0.1:8027 --fee 100 --from .\keyfile\shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --nonce 0 to deploy to seele1
@@ -598,7 +598,7 @@ swap init --address 127.0.0.1:8027 --fee 100 --from .\keyfile\shard1-0x0a57a2714
 swap init --address 127.0.0.1:8028 --fee 100 --from .\keyfile\shard2-0x2a23825407740fa7163069257c57452c4d4fc3d1 --nonce 0 to deploy to seele2
 ```
 
-- 2、Both Alice and Bob agreed to initiate the exchange. 
+- 2.Both Alice and Bob agreed to initiate the exchange. 
 <font style="background-color:yellow">Note: Alice and Bob need to have their own address on both the seele1 and seele2.</font>
   - Alice executes swap gensecret to generate private key and private key hash value.
 #### example
@@ -610,12 +610,12 @@ secretHash hex: 0x56915589f4cb70dbb631009f3f073e456eea72e7ecbd9238b6b93cfcd9f844
 ```
 
 ### Working on seele1
-- 3、Alice runs `swap create --address<ip:port> --from <key file> --to <receiver account> --amount <number> --secrethash <secret hash> --fee <number> --nonce <number>` 
+- 3.Alice runs `swap create --address<ip:port> --from <key file> --to <receiver account> --amount <number> --secrethash <secret hash> --fee <number> --nonce <number>` 
 ```
 swap create --from .\keyfile\shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --to 0x025af35f527dfab6ddbdc39da16870e4906e6fe1 --amount 100000000 --secrethash 0x56915589f4cb70dbb631009f3f073e456eea72e7ecbd9238b6b93cfcd9f844c2 --fee 10
 ```
 
-- 4、Bob runs `swap getContractById --address <ip:port> --from <key file> --fee <number> --nonce <number> --contractId <hex string>`
+- 4.Bob runs `swap getContractById --address <ip:port> --from <key file> --fee <number> --nonce <number> --contractId <hex string>`
 
 How to get the contractId? Perform a swap create operation by Alice to return the hash field of the result, execute `client getreceipt --hash <hash> on the client` or use `swap getreceipt --address <ip:port> --hash <hash>`
 
@@ -763,7 +763,7 @@ Bob verifies the above information, whether if the receiver is its own address, 
 
 ### Operating on seele2
 
-- 5、If Bob verifies that the data matches in step 4, Bob creates a transaction in another chain (seele2 chain).
+- 5.If Bob verifies that the data matches in step 4, Bob creates a transaction in another chain (seele2 chain).
 ```
 swap participate --address <ip:port> --from <key file> --to <receiver account> --secrethash <secret hash> --fee <number> --nonce <number>
 
@@ -806,7 +806,7 @@ result:
 ```
 
 
-- 6、Alice also wants to see if the data matches
+- 6.Alice also wants to see if the data matches
 ```
 client getreceipt --hash 0xe530e9eb1cfbcfe7ecb36345218577e6c0abbdeca50e8146918487b400401022
 {
@@ -949,7 +949,7 @@ swap unpack --hash 0xa05115d9bb67fde01790e89d0db89d7611044d40720b5dd486748350d7d
 Alice checks the above information, check if the receiver is its own address, the amount is agreed by both parties, the hashlock is the value that Alice tells Bob, the timelock is about 24 hours from the moment, the withdrawal is false, the refund is false, and preimage is 0
 ***
 
-- 7、Alice gets the Seele token from the transaction initiated by Bob (seele2 chain)
+- 7.Alice gets the Seele token from the transaction initiated by Bob (seele2 chain)
 ```
 swap withdraw --from .\bob.key --secret 0x261c680e5be606bc023d200f5019d2b63807a05079b431751d606c0bd8b53015 --fee 10 --contractId 0xfe036d9d54657dd5301ed52b36f65c65cb6e29feb0a70367c8f8900c247467b9 --address 127.0.0.1:8027
 
@@ -1007,7 +1007,7 @@ swap getbalance --address 127.0.0.1:8028 --account 0x55a60155b5b10d423701be28177
 ```
 By checking balance, Alice found Seele tokens are in the account.
 ***
-- 8、Bob needs to see the results of Alice's withdrawal to get the secret.
+- 8.Bob needs to see the results of Alice's withdrawal to get the secret.
 ```
 swap getContractById --address 127.0.0.1:8028 --from .\keyfile\alice.key --fee 10 --contractId 0x2259ed93f1781758502609efa0179cd66d988bf1549420ee25a8e726a51fad31
 
@@ -1069,9 +1069,9 @@ preimage field is the secret
 
 ### Operation on seele1
 
-- 10、Bob uses the secret obtained above to get the tokens from the transaction initiated by Alice (seele1 chain), the operation steps are the same as 7
+- 9.Bob uses the secret obtained above to get the tokens from the transaction initiated by Alice (seele1 chain), the operation steps are the same as 7
 
-- 11、Note that if Alice and Bob do not use the withdraw to obtain the Seele tokens within the specified time, then after the lock time of the timelock (alice is 48 hours, Bob is 24 hours), the tokens could be locked by the refund command.
+- 10.Note that if Alice and Bob do not use the withdraw to obtain the Seele tokens within the specified time, then after the lock time of the timelock (alice is 48 hours, Bob is 24 hours), the tokens could be locked by the refund command.
 
 ### On seele1
 ```
